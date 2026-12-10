@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: "https://3.233.214.116:8080",
+        target: "http://3.233.214.116:8080",
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ''),
       }

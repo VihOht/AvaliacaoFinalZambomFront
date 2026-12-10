@@ -13,7 +13,7 @@ export default function Eventos() {
   const [formData, setFormData] = useState({
     titulo: "",
     descricao: "",
-    data: Date = null,
+    data: null,
   });
   const [submitting, setSubmitting] = useState(false);
 
@@ -25,15 +25,7 @@ export default function Eventos() {
     isAuthenticated,
     isLoading,
     getAccessTokenSilently,
-    error: authError
 } = useAuth0();
-
-console.log({
-    user,
-    isAuthenticated,
-    isLoading,
-    authError
-});
 
   useEffect(() => {
     const fetchTokenAndRoles = async () => {
@@ -68,7 +60,7 @@ console.log({
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!response.ok) {
-        throw new Error(`Erro ao buscar tarefas: ${response.status}`);
+        throw new Error(`Erro ao buscar eventos: ${response.status}`);
       }
       const data = await response.json();
       setEventos(Array.isArray(data) ? data : []);
@@ -96,7 +88,7 @@ console.log({
     setSubmitting(true);
     const token = await getAccessTokenSilently();
 
-      const response = await fetch(`${API_URL}/tarefas`, {
+      const response = await fetch(`${API_URL}/eventos`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -127,7 +119,7 @@ console.log({
   const deleteTarefa = async (id) => {
     try {
       setError("");
-      const response = await fetch(`${API_URL}/tarefas/${id}`, {
+      const response = await fetch(`${API_URL}/eventos/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -186,7 +178,7 @@ console.log({
 
         
           <div className="bg-white rounded-2xl shadow p-6 mb-6">
-            <h2 className="text-xl font-bold mb-4">Cadastrar Tarefa</h2>
+            <h2 className="text-xl font-bold mb-4">Cadastrar Evento</h2>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label htmlFor="titulo" className="block text-sm font-medium text-gray-700 mb-1">
